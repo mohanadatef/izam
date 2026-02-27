@@ -1,0 +1,173 @@
+{
+    "info": {
+        "name": "IZAM Inventory API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "json",
+                            "json": "{\n    \"email\": \"admin@izam.com\",\n    \"password\": \"password\"\n}"
+                        },
+                        "url": "http://localhost:8000/api/v1/login"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Inventory Items",
+            "item": [
+                {
+                    "name": "List Items (Paginated/Filtered)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8000/api/v1/inventory?name=iPhone&min_price=500",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8000",
+                            "path": [
+                                "api",
+                                "v1",
+                                "inventory"
+                            ],
+                            "query": [
+                                {
+                                    "key": "name",
+                                    "value": "iPhone"
+                                },
+                                {
+                                    "key": "min_price",
+                                    "value": "500"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Item",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "json",
+                            "json": "{\n    \"name\": \"iPad Pro\",\n    \"sku\": \"IPAD-P-1\",\n    \"price\": 1200,\n    \"description\": \"Powerful tablet\"\n}"
+                        },
+                        "url": "http://localhost:8000/api/v1/items"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Warehouse Management",
+            "item": [
+                {
+                    "name": "List Warehouses",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": "http://localhost:8000/api/v1/warehouses"
+                    }
+                },
+                {
+                    "name": "Warehouse Inventory (Cached)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": "http://localhost:8000/api/v1/warehouses/1/inventory"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Stock Operations",
+            "item": [
+                {
+                    "name": "Transfer Stock",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "json",
+                            "json": "{\n    \"inventory_item_id\": 1,\n    \"from_warehouse_id\": 1,\n    \"to_warehouse_id\": 2,\n    \"quantity\": 5\n}"
+                        },
+                        "url": "http://localhost:8000/api/v1/stock-transfers"
+                    }
+                },
+                {
+                    "name": "Adjust Stock",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "json",
+                            "json": "{\n    \"inventory_item_id\": 1,\n    \"warehouse_id\": 1,\n    \"quantity\": 50,\n    \"type\": \"settle\"\n}"
+                        },
+                        "url": "http://localhost:8000/api/v1/stock-adjust"
+                    }
+                }
+            ]
+        }
+    ]
+}
